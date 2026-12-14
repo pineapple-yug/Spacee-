@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Space — Live Couple's Corner</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FDF8F3',
+            parchment: '#FBF3E4',
+            rosewood: '#8B2635',
+            berry: '#B83B5E',
+            lavender: '#8E7AB5',
+            sunflower: '#F4B942',
+            ink: '#2A2124',
+            muted: '#6E5E63',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF8F3;
+      color: #2A2124;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .paper-bg {
+      background-image: radial-gradient(rgba(139, 38, 53, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Vintage Parchment Scroll (Unlimited Height via CSS Grid) */
+    .parchment-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .parchment-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .parchment-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .parchment-paper {
+      background: linear-gradient(180deg, #F5E5C6 0%, #FDF5E6 48px, #FDF5E6 calc(100% - 48px), #F0DBB5 100%);
+      box-shadow: inset 0 0 30px rgba(139, 38, 53, 0.09), 0 14px 32px rgba(42, 33, 36, 0.14);
+      border-left: 1px solid rgba(180, 145, 95, 0.35);
+      border-right: 1px solid rgba(180, 145, 95, 0.35);
+    }
+
+    .scroll-roller {
+      background: linear-gradient(180deg, #DFC293 0%, #F7E8CE 35%, #D9B67E 75%, #B89158 100%);
+      box-shadow: 0 6px 14px rgba(42, 33, 36, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #C83E56 0%, #8B2635 65%, #631823 100%);
+      box-shadow: 0 4px 10px rgba(139, 38, 53, 0.45), inset 0 2px 4px rgba(255, 210, 215, 0.35);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    .polaroid {
+      background: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(42, 33, 36, 0.1);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-4px) scale(1.02) rotate(0deg) !important;
+      box-shadow: 0 16px 32px rgba(42, 33, 36, 0.16);
+      z-index: 10;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: softPulse 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="paper-bg min-h-screen flex flex-col selection:bg-berry/20 selection:text-rosewood">
+
+  <!-- =====================================================================
+       ENTRY GATE MODAL (Always shown on page load to unlock room)
+  ====================================================================== -->
+  <div id="entry-gate-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-linen/80 backdrop-blur-md">
+    <div class="bg-white border border-rosewood/20 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl shadow-rosewood/10">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-12 h-12 rounded-full bg-rosewood text-linen flex items-center justify-center shadow-md mb-3">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <h2 class="font-serif text-3xl font-bold text-ink">Enter Our Little Space</h2>
+        <p class="text-xs sm:text-sm text-muted mt-1">Use the same secret room code on both devices to sync live.</p>
+      </div>
+
+      <form id="entry-gate-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Who are you?</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="gate-pick-p1" type="button" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-rosewood text-white border-rosewood shadow-sm">
+              Him
+            </button>
+            <button id="gate-pick-p2" type="button" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-linen text-ink border-rosewood/20 hover:border-rosewood/40">
+              Her
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="gate-room-code" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Secret Room Code</label>
+          <input id="gate-room-code" type="text" required autocomplete="off" spellcheck="false" placeholder="e.g. our-little-space"
+            class="w-full px-4 py-3 rounded-2xl bg-linen border border-rosewood/25 text-sm font-mono font-semibold text-ink focus:outline-none focus:border-rosewood focus:ring-2 focus:ring-rosewood/15" />
+          <p class="text-[11px] text-muted mt-1.5">Letters, numbers, and dashes only. Both of you must enter the exact same code.</p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rosewood via-berry to-rosewood text-white text-sm font-semibold shadow-lg shadow-rosewood/20 hover:shadow-xl active:scale-[0.98] transition-all">
+          Enter Room ♥
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APP SHELL (Blurred & locked until Entry Gate is submitted)
+  ====================================================================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col blur-md pointer-events-none select-none transition-all duration-300">
+
+    <!-- =====================================================================
+         TOP HEADER BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-30 bg-linen/95 backdrop-blur-md border-b border-rosewood/10">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-rosewood text-linen flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div>
+            <h1 class="font-serif text-lg sm:text-xl font-bold leading-tight text-ink">Our Little Space</h1>
+            <p class="text-[11px] font-medium text-muted">
+              Viewing as <strong id="header-partner-name" class="text-rosewood">Him</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Active Him/Her Switch + Room & Sync Button -->
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+          <!-- Active Him / Her Switch Pill -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-white border border-rosewood/20 shadow-sm" role="group" aria-label="Switch active partner">
+            <button id="header-switch-p1" type="button" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all bg-rosewood text-white shadow-sm">
+              Him
+            </button>
+            <button id="header-switch-p2" type="button" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all text-muted hover:text-ink">
+              Her
+            </button>
+          </div>
+
+          <!-- Room & Sync Button -->
+          <button id="open-room-modal-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-rosewood/20 shadow-sm hover:border-rosewood/50 transition active:scale-95">
+            <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 live-dot shrink-0"></span>
+            <div class="text-left leading-tight">
+              <div class="text-[11px] font-bold text-ink flex items-center gap-1">
+                <span>Room</span>
+                <span class="text-rosewood/40">•</span>
+                <span id="header-room-code" class="text-rosewood font-mono max-w-[110px] truncate">locked</span>
+              </div>
+              <div id="sync-status-label" class="text-[10px] text-muted">Waiting...</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Tab Navigation Bar -->
+      <nav class="max-w-5xl mx-auto px-3 sm:px-6 pb-2.5 pt-0.5">
+        <div class="grid grid-cols-4 gap-1.5 bg-white/90 p-1 rounded-2xl border border-rosewood/10 shadow-sm">
+          <button data-tab="for-you" class="tab-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-rosewood text-white shadow-sm">
+            <span class="truncate">1. For You</span>
+          </button>
+          <button data-tab="today" class="tab-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink hover:bg-rosewood/5">
+            <span class="truncate">2. Today</span>
+          </button>
+          <button data-tab="memories" class="tab-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink hover:bg-rosewood/5">
+            <span class="truncate">3. Memories</span>
+          </button>
+          <button data-tab="music-us" class="tab-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink hover:bg-rosewood/5">
+            <span class="truncate">4. Music & Us</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA
+    ====================================================================== -->
+    <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-7">
+
+      <!-- ===================================================================
+           CALENDAR DAY SWITCHER BAR (Applies to For You, Today & Daily Music)
+      ==================================================================== -->
+      <div id="calendar-bar" class="mb-5 bg-white/95 backdrop-blur rounded-2xl border border-rosewood/15 shadow-sm px-3 py-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Prev / Date Picker / Next -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="cal-prev-btn" type="button" title="Previous day" aria-label="Previous day"
+            class="w-8 h-8 rounded-xl bg-linen border border-rosewood/15 text-ink hover:border-rosewood hover:text-rosewood flex items-center justify-center font-bold transition active:scale-95">
+            ‹
+          </button>
+
+          <label class="relative flex items-center gap-2 px-3 py-1.5 rounded-xl bg-linen border border-rosewood/15 hover:border-rosewood/40 cursor-pointer transition">
+            <span class="text-sm leading-none">📅</span>
+            <span id="cal-date-display" class="text-xs sm:text-sm font-bold text-ink whitespace-nowrap">Today</span>
+            <span id="cal-day-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rosewood/10 text-rosewood">
+              Today
+            </span>
+            <input id="cal-date-picker" type="date" aria-label="Jump to date"
+              class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+          </label>
+
+          <button id="cal-next-btn" type="button" title="Next day" aria-label="Next day"
+            class="w-8 h-8 rounded-xl bg-linen border border-rosewood/15 text-ink hover:border-rosewood hover:text-rosewood disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center font-bold transition active:scale-95">
+            ›
+          </button>
+        </div>
+
+        <!-- Right side: Jump to Today + Past Letters Archive -->
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="cal-today-btn" type="button" class="hidden px-3 py-1.5 rounded-full bg-sunflower/25 border border-sunflower/45 text-amber-950 text-xs font-bold hover:bg-sunflower/40 transition active:scale-95">
+            Back to Today
+          </button>
+
+          <button id="open-archive-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rosewood/10 text-rosewood text-xs font-bold hover:bg-rosewood hover:text-white transition active:scale-95">
+            <span>📖 Past Days</span>
+            <span id="archive-count-pill" class="px-1.5 py-0.5 rounded-full bg-white/80 text-rosewood text-[10px] font-bold tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           TAB 1: FOR YOU (Calendar-wise Wax-Sealed Scroll — Unlimited Length)
+      ==================================================================== -->
+      <section id="tab-for-you" class="tab-panel flex flex-col items-center justify-start relative pb-12">
+
+        <!-- Top Action Bar -->
+        <div class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div id="letter-status-pill" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-rosewood/15 shadow-sm text-xs font-semibold text-muted">
+            <span>💌</span>
+            <span id="letter-status-text">Stock letter for today</span>
+          </div>
+
+          <button id="edit-letter-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rosewood text-white text-xs font-semibold shadow-md hover:bg-berry transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            <span>Edit Headline & Letter</span>
+          </button>
+        </div>
+
+        <!-- Hero Poetic Card -->
+        <div class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl border border-rosewood/15 shadow-xl shadow-rosewood/5 p-5 sm:p-10 text-center relative">
+          <div id="for-you-date-pill" class="inline-block px-3 py-1 rounded-full bg-rosewood/10 text-rosewood text-[11px] font-bold uppercase tracking-widest mb-4">
+            Only For You
+          </div>
+
+          <h2 id="hero-headline" class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ink leading-tight mb-7 break-words">
+            I only love you — no one else is on my mind. You are the only queen of my world.
+          </h2>
+
+          <!-- Interactive Rolled Vintage Parchment Scroll with Wax Seal -->
+          <div class="max-w-xl mx-auto my-2">
+            <!-- Top Roller + Wax Seal Trigger -->
+            <div id="scroll-trigger" role="button" tabindex="0" class="cursor-pointer group select-none relative">
+              <div class="scroll-roller h-9 rounded-full flex items-center justify-between px-3 relative z-10 border border-amber-900/20">
+                <div class="w-3 h-5 rounded-full bg-amber-900/30"></div>
+                <span id="scroll-prompt-text" class="text-[11px] font-bold uppercase tracking-wider text-amber-950/75 group-hover:text-rosewood transition">
+                  Tap wax seal to unroll letter
+                </span>
+                <div class="w-3 h-5 rounded-full bg-amber-900/30"></div>
+              </div>
+
+              <!-- Wax Seal Badge -->
+              <div id="wax-seal-badge" class="wax-seal w-12 h-12 rounded-full flex items-center justify-center text-parchment font-serif text-lg font-bold mx-auto -mt-5 relative z-20 border-2 border-rosewood/40 group-hover:scale-110">
+                ♥
+              </div>
+            </div>
+
+            <!-- Unrolling Parchment Body (CSS Grid 0fr -> 1fr: Never Clips Long Letters) -->
+            <div id="parchment-body" class="parchment-collapse mx-2.5 sm:mx-5 relative -mt-3">
+              <div class="parchment-collapse-inner">
+                <div class="parchment-paper px-5 sm:px-9 text-left">
+                  <div class="py-8 sm:py-9">
+                    <div class="flex justify-center mb-3 text-rosewood/40 text-lg">❦</div>
+                    <div id="letter-content-display" class="font-hand text-2xl sm:text-[26px] leading-relaxed text-ink whitespace-pre-wrap break-words">
+                      <!-- Populated by JS -->
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-rosewood/15 flex items-center justify-between gap-2">
+                      <span id="parchment-footer-date" class="font-serif italic text-xs text-muted">Sealed with love ♥</span>
+                      <button id="roll-up-btn" class="text-xs font-semibold text-rosewood hover:text-berry underline underline-offset-4 shrink-0">
+                        Roll back up
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Roller -->
+            <div id="scroll-bottom-roller" class="scroll-roller h-6 sm:h-7 rounded-full flex items-center justify-between px-3 relative z-10 border border-amber-900/20 -mt-1 cursor-pointer">
+              <div class="w-2.5 h-4 rounded-full bg-amber-900/30"></div>
+              <div class="w-2.5 h-4 rounded-full bg-amber-900/30"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: TODAY (Mood, Free Time, Agenda & Time Changes Feed per Day)
+      ==================================================================== -->
+      <section id="tab-today" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 id="today-board-heading" class="font-serif text-3xl font-bold text-ink">Today's Board</h2>
+            <p class="text-sm text-muted">How we're feeling, what's on our plate, and when we're free.</p>
+          </div>
+          <div id="today-date-label" class="text-xs font-semibold uppercase tracking-wider text-rosewood bg-rosewood/10 px-3 py-1.5 rounded-full self-start sm:self-auto"></div>
+        </div>
+
+        <!-- Partner 1 & Partner 2 Cards -->
+        <div id="today-partners-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <!-- Time Changes & Reasons Section -->
+        <div class="bg-white rounded-3xl border border-rosewood/10 shadow-sm p-5 sm:p-6">
+          <div class="mb-4">
+            <h3 class="font-serif text-2xl font-bold text-ink flex items-center gap-2">
+              <span>⏰</span> Time Changes & Reasons
+            </h3>
+            <p class="text-xs sm:text-sm text-muted">Plans shifted? Log the new free time and reason — it updates your Free Time card automatically.</p>
+          </div>
+
+          <!-- Inline Time Change Form -->
+          <form id="time-change-form" class="mb-6 p-4 rounded-2xl bg-linen border border-rosewood/15 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-muted mb-1">Who's updating?</label>
+                <select id="tc-who" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm font-semibold text-ink focus:outline-none focus:border-rosewood">
+                  <option value="p1">Partner 1</option>
+                  <option value="p2">Partner 2</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-muted mb-1">New Approximate Free Time</label>
+                <input id="tc-new-time" type="text" required placeholder="e.g., Around 9:30 PM" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-muted mb-1">Reason</label>
+                <input id="tc-reason" type="text" required placeholder="e.g., Extra lecture / stuck outside" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition shadow-sm">
+                Update Free Time & Log
+              </button>
+            </div>
+          </form>
+
+          <!-- Time Changes Feed -->
+          <div id="time-changes-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: MEMORIES (Shared Across All Days: Chimes, Polaroids, Songs)
+      ==================================================================== -->
+      <section id="tab-memories" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl font-bold text-ink">Memories & Chimes</h2>
+          <p class="text-sm text-muted">Shared across all days — little reminders, frozen moments, and the songs that carry us back.</p>
+        </div>
+
+        <!-- 1. CHIMES -->
+        <div class="bg-gradient-to-br from-lavender/10 via-white to-sunflower/10 rounded-3xl border border-lavender/25 p-5 sm:p-6 shadow-sm">
+          <div class="mb-4">
+            <h3 class="font-serif text-2xl font-bold text-ink flex items-center gap-2"><span>✨</span> Chimes</h3>
+            <p class="text-xs sm:text-sm text-muted italic">Little things that reminded me of you</p>
+          </div>
+
+          <form id="add-chime-form" class="mb-5 flex flex-col sm:flex-row gap-2">
+            <input id="chime-text" type="text" required placeholder="What reminded you of them today?" class="flex-1 px-4 py-2.5 rounded-2xl bg-white border border-lavender/30 text-sm focus:outline-none focus:border-lavender" />
+            <button type="submit" class="px-5 py-2.5 rounded-2xl bg-lavender text-white text-xs font-semibold hover:bg-lavender/90 transition shadow-sm whitespace-nowrap">
+              + Drop Chime
+            </button>
+          </form>
+
+          <div id="chimes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <!-- 2. POLAROID PHOTOS -->
+        <div class="bg-white rounded-3xl border border-rosewood/10 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ink flex items-center gap-2"><span>📸</span> Photos</h3>
+              <p class="text-xs sm:text-sm text-muted">Upload from your device (auto-compressed) or paste an image URL.</p>
+            </div>
+            <button id="toggle-photo-form" class="px-4 py-2 rounded-full bg-rosewood text-white text-xs font-semibold hover:bg-berry transition shadow-sm self-start sm:self-auto">
+              + Add Polaroid
+            </button>
+          </div>
+
+          <form id="add-photo-form" class="hidden mb-6 p-4 rounded-2xl bg-linen border border-rosewood/15 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-muted mb-1">Upload from device</label>
+                <input id="photo-file-input" type="file" accept="image/*" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rosewood/10 file:text-rosewood hover:file:bg-rosewood/20" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-muted mb-1">Or paste Image URL</label>
+                <input id="photo-url-input" type="text" inputmode="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-muted mb-1">Caption</label>
+              <input id="photo-caption-input" type="text" required placeholder="That evening we couldn't stop laughing..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="cancel-photo-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-muted hover:bg-rosewood/5">Cancel</button>
+              <button type="submit" class="px-4 py-1.5 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition">Pin Polaroid</button>
+            </div>
+          </form>
+
+          <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- 3. MEMORY SONGS -->
+        <div class="bg-white rounded-3xl border border-rosewood/10 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ink flex items-center gap-2"><span>🎶</span> Memory Songs</h3>
+              <p class="text-xs sm:text-sm text-muted">Songs forever tied to our favorite moments — paste a Spotify link to play right here.</p>
+            </div>
+            <button id="toggle-memsong-form" class="px-4 py-2 rounded-full bg-rosewood text-white text-xs font-semibold hover:bg-berry transition shadow-sm self-start sm:self-auto">
+              + Add Memory Song
+            </button>
+          </div>
+
+          <form id="add-memsong-form" class="hidden mb-6 p-4 rounded-2xl bg-linen border border-rosewood/15 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="ms-title" type="text" placeholder="Song Title (auto-fills from Spotify)" class="px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+              <input id="ms-artist" type="text" placeholder="Artist (optional)" class="px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+            </div>
+            <input id="ms-memory" type="text" required placeholder="The memory behind this song..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+            <input id="ms-link" type="text" inputmode="url" placeholder="Paste Spotify or YouTube link (plays inline + opens app)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+            <div class="flex justify-end gap-2">
+              <button type="button" id="cancel-memsong-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-muted hover:bg-rosewood/5">Cancel</button>
+              <button type="submit" class="px-4 py-1.5 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition">Save Song</button>
+            </div>
+          </form>
+
+          <div id="memsongs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: MUSIC & US (Daily Music + Shared What I Like & About Us)
+      ==================================================================== -->
+      <section id="tab-music-us" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl font-bold text-ink">Music & Us</h2>
+          <p class="text-sm text-muted">What we're spinning for the day, the things we adore, and our little story.</p>
+        </div>
+
+        <!-- 1. TODAY'S MUSIC (Saved per Calendar Day) -->
+        <div class="bg-white rounded-3xl border border-rosewood/10 p-5 sm:p-6 shadow-sm">
+          <div class="mb-4">
+            <h3 id="daily-music-heading" class="font-serif text-2xl font-bold text-ink flex items-center gap-2"><span>🎧</span> Today's Music</h3>
+            <p class="text-xs sm:text-sm text-muted">Paste a Spotify or YouTube link to play right inside the card or jump straight to the app.</p>
+          </div>
+          <div id="todays-music-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- 2. WHAT I LIKE -->
+        <div class="bg-white rounded-3xl border border-rosewood/10 p-5 sm:p-6 shadow-sm">
+          <div class="mb-4">
+            <h3 class="font-serif text-2xl font-bold text-ink flex items-center gap-2"><span>💜</span> What I Like</h3>
+            <p class="text-xs sm:text-sm text-muted">Food, shows, small gestures, vibes — add or remove anytime.</p>
+          </div>
+          <div id="what-i-like-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- 3. ABOUT US -->
+        <div class="bg-gradient-to-br from-rosewood/5 via-white to-sunflower/10 rounded-3xl border border-rosewood/15 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ink flex items-center gap-2"><span>💌</span> About Us</h3>
+              <p class="text-xs sm:text-sm text-muted">Our story, inside jokes, and little promises.</p>
+            </div>
+            <button id="edit-about-us-btn" class="px-4 py-1.5 rounded-full bg-white border border-rosewood/20 text-xs font-semibold text-rosewood hover:bg-rosewood hover:text-white transition shadow-sm">
+              Edit About Us
+            </button>
+          </div>
+          <div id="about-us-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODALS & OVERLAYS (z-50)
+  ====================================================================== -->
+
+  <!-- 1. PAST DAYS & LETTERS ARCHIVE MODAL -->
+  <div id="archive-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between mb-1">
+        <h3 class="font-serif text-2xl font-bold text-ink">📖 Past Days & Letters</h3>
+        <button id="close-archive-modal" class="text-muted hover:text-ink text-2xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-muted mb-4">Tap any saved day to read the letter and board from that date.</p>
+      <div id="archive-list" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 2. EDIT HEADLINE & LETTER MODAL (Tab 1) -->
+  <div id="edit-letter-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-1">
+        <h3 class="font-serif text-2xl font-bold text-ink">Edit Headline & Letter</h3>
+        <button id="close-edit-letter" class="text-muted hover:text-ink text-2xl leading-none">&times;</button>
+      </div>
+      <p id="edit-letter-date-note" class="text-xs font-semibold text-rosewood mb-4"></p>
+
+      <form id="edit-letter-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Poetic Headline</label>
+          <input id="input-hero-headline" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-linen border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-muted">Rolled Parchment Letter</label>
+            <span id="letter-length-counter" class="text-[11px] text-muted tabular-nums">0 words</span>
+          </div>
+          <textarea id="input-letter-body" rows="12" required class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-rosewood/15 text-sm leading-relaxed resize-y focus:outline-none focus:border-rosewood"></textarea>
+        </div>
+
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-linen/80 border border-rosewood/10 cursor-pointer select-none">
+          <input id="input-save-as-stock" type="checkbox" class="rounded accent-rosewood w-4 h-4" />
+          <span class="text-xs text-ink">
+            <strong>Also set as default stock letter</strong> for future new days
+          </span>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-edit-letter" class="px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-rosewood/5">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition shadow-sm">Save & Sync Live</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. ROOM & SYNC MODAL -->
+  <div id="room-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold text-ink">Room & Live Sync</h3>
+        <button id="close-room-modal" class="text-muted hover:text-ink text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- Share Controls -->
+      <div class="p-3.5 rounded-2xl bg-sunflower/15 border border-sunflower/35 text-xs sm:text-sm text-ink space-y-2.5">
+        <p class="leading-relaxed">
+          <strong>Share with your partner:</strong> Send the site link and your secret room code. Every open asks for the code first to keep things private.
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="copy-site-link-btn" type="button" class="py-2 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition shadow-sm">
+            Copy Site Link
+          </button>
+          <button id="copy-room-code-btn" type="button" class="py-2 rounded-xl bg-white border border-rosewood/25 text-rosewood text-xs font-semibold hover:bg-rosewood/5 transition">
+            Copy Room Code
+          </button>
+        </div>
+      </div>
+
+      <!-- Secret Room Code Switcher -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase tracking-wider text-muted">Secret Room Code</label>
+        <div class="flex gap-2">
+          <input id="room-code-input" type="text" placeholder="e.g. our-little-space" class="flex-1 px-3.5 py-2 rounded-xl bg-linen border border-rosewood/20 text-sm font-mono font-semibold text-ink focus:outline-none focus:border-rosewood" />
+          <button id="switch-room-btn" class="px-4 py-2 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition shrink-0">
+            Switch Room
+          </button>
+        </div>
+      </div>
+
+      <!-- Who Are You + Display Names -->
+      <div class="pt-3 border-t border-rosewood/10 space-y-3">
+        <label class="block text-xs font-bold uppercase tracking-wider text-muted">Who are you right now?</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="pick-p1-btn" type="button" class="py-2 rounded-xl text-xs font-bold border transition">Partner 1</button>
+          <button id="pick-p2-btn" type="button" class="py-2 rounded-xl text-xs font-bold border transition">Partner 2</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div>
+            <label class="block text-[11px] text-muted mb-1">Partner 1 Name</label>
+            <input id="name-p1-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-linen border border-rosewood/15 text-xs font-semibold focus:outline-none focus:border-rosewood" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-muted mb-1">Partner 2 Name</label>
+            <input id="name-p2-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-linen border border-rosewood/15 text-xs font-semibold focus:outline-none focus:border-rosewood" />
+          </div>
+        </div>
+        <button id="save-names-btn" class="w-full py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-rosewood transition">
+          Save Display Names
+        </button>
+
+        <button id="lock-room-btn" type="button" class="w-full py-2 rounded-xl bg-linen border border-rosewood/20 text-rosewood text-xs font-semibold hover:bg-rosewood/10 transition">
+          🔒 Lock & Return to Code Screen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. EDIT ABOUT US MODAL -->
+  <div id="about-us-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-bold text-ink">Edit About Us</h3>
+        <button id="close-about-modal" class="text-muted hover:text-ink text-2xl leading-none">&times;</button>
+      </div>
+      <form id="about-us-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Our Story</label>
+          <textarea id="about-story" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-linen border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Inside Jokes</label>
+          <textarea id="about-jokes" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-linen border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Little Promises</label>
+          <textarea id="about-promises" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-linen border border-rosewood/15 text-sm focus:outline-none focus:border-rosewood"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-about-modal" class="px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-rosewood/5">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition">Save & Sync</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. PHOTO LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/85 backdrop-blur-sm">
+    <div class="max-w-2xl w-full bg-white p-3 sm:p-4 rounded-2xl shadow-2xl relative">
+      <button id="close-lightbox" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-rosewood text-white flex items-center justify-center shadow-lg hover:bg-berry font-bold">&times;</button>
+      <img id="lightbox-img" src="" alt="Memory" class="w-full max-h-[70vh] object-contain rounded-xl bg-linen" />
+      <p id="lightbox-caption" class="mt-3 px-2 font-hand text-2xl text-ink"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-ink text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Saved & Synced!
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT (Firebase Firestore Real-Time Sync + Calendar History)
+  ====================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 0. FIREBASE CONFIGURATION
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDpM_v5W4tsKmG9b6Dx4MZddYR4b4Yg8sY",
+      authDomain: "our-lil-spacee.firebaseapp.com",
+      projectId: "our-lil-spacee",
+      storageBucket: "our-lil-spacee.firebasestorage.app",
+      messagingSenderId: "938467652530",
+      appId: "1:938467652530:web:66c36fd15fc57a3b6b2aab"
+    };
+
+    // =========================================================================
+    // 1. DATE HELPERS (Local Timezone YYYY-MM-DD)
+    // =========================================================================
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayKey() {
+      return formatDateKey(new Date());
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = String(key).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function shiftDateKey(key, deltaDays) {
+      const dt = parseDateKey(key);
+      dt.setDate(dt.getDate() + deltaDays);
+      return formatDateKey(dt);
+    }
+
+    function formatDisplayDate(key, style = 'short') {
+      const dt = parseDateKey(key);
+      if (style === 'long') {
+        return dt.toLocaleDateString('en-US', {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+        });
+      }
+      return dt.toLocaleDateString('en-US', {
+        weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+      });
+    }
+
+    // =========================================================================
+    // 2. DEFAULT STARTER STATE & STOCK LETTER
+    // =========================================================================
+    const MOOD_OPTIONS = [
+      { id: 'soft', label: 'Soft & Happy', emoji: '🥰' },
+      { id: 'missing', label: 'Missing You', emoji: '🥺' },
+      { id: 'loved', label: 'Loved', emoji: '❤️‍🔥' },
+      { id: 'sleepy', label: 'Sleepy', emoji: '😴' },
+      { id: 'stressed', label: 'Stressed', emoji: '😮‍💨' },
+      { id: 'grumpy', label: 'Need Hugs', emoji: '🫂' },
+    ];
+
+    const DEFAULT_STOCK_FOR_YOU = {
+      headline: "I only love you — no one else is on my mind. You are the only queen of my world.",
+      letter: `Mari jaan,
+
+No explanations, no overthinking — bas tu j chhe mara dil ma. You are the only one I want, the only one on my mind, har pal, har divas.
+
+When everything gets loud, your voice is the only peace I look for. Mara dil ni rani fakt tu j chhe, baby. Hu fakt tane j prem karu chu — aaje, kaale, ane hamesha. Only you. Always you.
+
+— Forever yours`,
+    };
+
+    function createFreshDayData(stock = DEFAULT_STOCK_FOR_YOU) {
+      return {
+        forYou: {
+          headline: stock.headline || DEFAULT_STOCK_FOR_YOU.headline,
+          letter: stock.letter || DEFAULT_STOCK_FOR_YOU.letter,
+          isCustom: false,
+        },
+        today: {
+          p1: { mood: 'soft', status: '', freeTime: '', agenda: [] },
+          p2: { mood: 'soft', status: '', freeTime: '', agenda: [] },
+          timeChanges: [],
+        },
+        todaysMusic: {
+          p1: [],
+          p2: [],
+        },
+      };
+    }
+
+    function createDefaultRoomData() {
+      return {
+        names: { p1: 'Him', p2: 'Her' },
+        stockForYou: { ...DEFAULT_STOCK_FOR_YOU },
+        days: {},
+        memories: {
+          chimes: [
+            {
+              id: 'c1',
+              text: 'Saw a tiny sunflower stall on the way home and immediately smiled thinking of you.',
+              authorKey: 'p1',
+              timestamp: 'Earlier today',
+            },
+            {
+              id: 'c2',
+              text: 'Heard a slow acoustic track in a café and wished you were sitting across from me.',
+              authorKey: 'p2',
+              timestamp: 'Yesterday',
+            },
+          ],
+          songs: [
+            {
+              id: 'ms1',
+              title: 'Kesariya (Acoustic)',
+              artist: 'Arijit Singh',
+              memory: 'Playing softly in the background during our favorite late-night talk.',
+              link: 'https://open.spotify.com',
+            },
+          ],
+        },
+        musicUs: {
+          whatILike: {
+            p1: ['Late night drives', 'Indie & Bollywood acoustics', 'Your laugh', 'Hot masala chai'],
+            p2: ['Sunflowers & daisies', 'Rainy evenings', 'Sweet handwritten notes', 'Cozy playlists'],
+          },
+          aboutUs: {
+            story: 'Two hearts that found home in each other — a little chaotic, endlessly soft, and always choosing each other.',
+            jokes: 'Saying "5 more minutes" on call and still talking two hours later.',
+            promises: 'Never going to sleep mad without saying I love you. Always being each other’s safe space.',
+          },
+        },
+      };
+    }
+
+    function normalizeDayEntry(raw, stock) {
+      const fresh = createFreshDayData(stock);
+      if (!raw || typeof raw !== 'object') return fresh;
+      return {
+        forYou: {
+          headline: typeof raw.forYou?.headline === 'string' ? raw.forYou.headline : fresh.forYou.headline,
+          letter: typeof raw.forYou?.letter === 'string' ? raw.forYou.letter : fresh.forYou.letter,
+          isCustom: Boolean(raw.forYou?.isCustom),
+        },
+        today: {
+          p1: {
+            ...fresh.today.p1,
+            ...(raw.today?.p1 || {}),
+            agenda: Array.isArray(raw.today?.p1?.agenda) ? raw.today.p1.agenda : [],
+          },
+          p2: {
+            ...fresh.today.p2,
+            ...(raw.today?.p2 || {}),
+            agenda: Array.isArray(raw.today?.p2?.agenda) ? raw.today.p2.agenda : [],
+          },
+          timeChanges: Array.isArray(raw.today?.timeChanges) ? raw.today.timeChanges : [],
+        },
+        todaysMusic: {
+          p1: Array.isArray(raw.todaysMusic?.p1) ? raw.todaysMusic.p1 : [],
+          p2: Array.isArray(raw.todaysMusic?.p2) ? raw.todaysMusic.p2 : [],
+        },
+      };
+    }
+
+    // =========================================================================
+    // 3. APP STATE & STORAGE
+    // =========================================================================
+    function sanitizeRoomCode(code) {
+      return String(code || '').toLowerCase().trim().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
+    }
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (_) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const savedRoomCode = sanitizeRoomCode(urlParams.get('room') || safeStorageGet('ols_room_code') || '');
+    let roomCode = savedRoomCode || 'our-little-space';
+    let activePartner = safeStorageGet('ols_active_partner') === 'p2' ? 'p2' : 'p1';
+    let isUnlocked = false;
+
+    let selectedDate = getTodayKey();
+
+    let db = null;
+    let auth = null;
+    let firebaseReady = null;
+    let activeTab = 'for-you';
+    let roomData = createDefaultRoomData();
+    let roomPhotos = [];
+    let unsubRoom = null;
+    let unsubPhotos = null;
+    let isScrollOpen = false;
+    let tcWhoInitialized = false;
+    let pendingTodayRender = false;
+    let todayInputSaveTimer = null;
+
+    // Read-only view of a date (returns fresh stock day if nothing saved for that date yet)
+    function getDayData(dateKey = selectedDate) {
+      const stock = roomData.stockForYou || DEFAULT_STOCK_FOR_YOU;
+      return normalizeDayEntry(roomData.days?.[dateKey], stock);
+    }
+
+    // Writable view of a date (creates the day record in roomData.days when user makes an edit)
+    function ensureDayData(dateKey = selectedDate) {
+      if (!roomData.days || typeof roomData.days !== 'object') roomData.days = {};
+      if (!roomData.days[dateKey]) {
+        roomData.days[dateKey] = createFreshDayData(roomData.stockForYou || DEFAULT_STOCK_FOR_YOU);
+      } else {
+        roomData.days[dateKey] = normalizeDayEntry(roomData.days[dateKey], roomData.stockForYou || DEFAULT_STOCK_FOR_YOU);
+      }
+      return roomData.days[dateKey];
+    }
+
+    // =========================================================================
+    // 4. FIREBASE INITIALIZATION & LIVE SYNC
+    // =========================================================================
+    function initFirebase() {
+      firebaseReady = (async () => {
+        try {
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+          try {
+            await signInAnonymously(auth);
+          } catch (authErr) {
+            console.warn('Anonymous auth skipped:', authErr.code || authErr.message);
+          }
+        } catch (err) {
+          console.error('Firebase init error:', err);
+        }
+      })();
+      return firebaseReady;
+    }
+
+    async function subscribeToRoom(code) {
+      const clean = sanitizeRoomCode(code);
+      if (!clean) return;
+      roomCode = clean;
+      safeStorageSet('ols_room_code', roomCode);
+      document.getElementById('header-room-code').textContent = roomCode;
+      document.getElementById('room-code-input').value = roomCode;
+
+      await firebaseReady;
+
+      const syncDot = document.getElementById('sync-dot');
+      const syncLabel = document.getElementById('sync-status-label');
+
+      if (!db) {
+        syncDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+        syncLabel.textContent = 'Offline Mode';
+        renderAll();
+        return;
+      }
+
+      if (unsubRoom) unsubRoom();
+      if (unsubPhotos) unsubPhotos();
+
+      syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 live-dot shrink-0';
+      syncLabel.textContent = 'Syncing...';
+
+      const roomRef = doc(db, 'little_space_rooms', roomCode);
+
+      unsubRoom = onSnapshot(
+        roomRef,
+        (snap) => {
+          syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 live-dot shrink-0';
+          syncLabel.textContent = 'Live Synced';
+
+          if (snap.exists()) {
+            const incoming = snap.data();
+            const d = createDefaultRoomData();
+            const stockForYou = {
+              headline: typeof incoming.stockForYou?.headline === 'string'
+                ? incoming.stockForYou.headline
+                : d.stockForYou.headline,
+              letter: typeof incoming.stockForYou?.letter === 'string'
+                ? incoming.stockForYou.letter
+                : d.stockForYou.letter,
+            };
+
+            const daysMap = {};
+            if (incoming.days && typeof incoming.days === 'object') {
+              Object.entries(incoming.days).forEach(([k, val]) => {
+                if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+                  daysMap[k] = normalizeDayEntry(val, stockForYou);
+                }
+              });
+            }
+
+            // One-time safe migration: preserve any existing pre-calendar letter/board under today's date
+            let needsMigrationSave = false;
+            if (Object.keys(daysMap).length === 0 && (incoming.forYou || incoming.today || incoming.musicUs?.todaysMusic)) {
+              const todayKey = getTodayKey();
+              const isCustomLetter =
+                (incoming.forYou?.letter && incoming.forYou.letter.trim() !== DEFAULT_STOCK_FOR_YOU.letter.trim()) ||
+                (incoming.forYou?.headline && incoming.forYou.headline.trim() !== DEFAULT_STOCK_FOR_YOU.headline.trim());
+
+              daysMap[todayKey] = normalizeDayEntry({
+                forYou: {
+                  headline: incoming.forYou?.headline || stockForYou.headline,
+                  letter: incoming.forYou?.letter || stockForYou.letter,
+                  isCustom: Boolean(isCustomLetter),
+                },
+                today: incoming.today || {},
+                todaysMusic: incoming.musicUs?.todaysMusic || { p1: [], p2: [] },
+              }, stockForYou);
+              needsMigrationSave = true;
+            }
+
+            roomData = {
+              names: { ...d.names, ...(incoming.names || {}) },
+              stockForYou,
+              days: daysMap,
+              memories: {
+                chimes: Array.isArray(incoming.memories?.chimes) ? incoming.memories.chimes : d.memories.chimes,
+                songs: Array.isArray(incoming.memories?.songs) ? incoming.memories.songs : d.memories.songs,
+              },
+              musicUs: {
+                whatILike: {
+                  p1: Array.isArray(incoming.musicUs?.whatILike?.p1) ? incoming.musicUs.whatILike.p1 : d.musicUs.whatILike.p1,
+                  p2: Array.isArray(incoming.musicUs?.whatILike?.p2) ? incoming.musicUs.whatILike.p2 : d.musicUs.whatILike.p2,
+                },
+                aboutUs: { ...d.musicUs.aboutUs, ...(incoming.musicUs?.aboutUs || {}) },
+              },
+            };
+
+            if (needsMigrationSave) {
+              setDoc(roomRef, { stockForYou: roomData.stockForYou, days: roomData.days }, { merge: true })
+                .catch((e) => console.error('Migration save error:', e));
+            }
+            renderAll();
+          } else {
+            roomData = createDefaultRoomData();
+            setDoc(roomRef, roomData).catch((e) => console.error('Seed room error:', e));
+            renderAll();
+          }
+        },
+        (error) => {
+          console.error('Room snapshot error:', error);
+          syncDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+          syncLabel.textContent = 'Sync Paused';
+        }
+      );
+
+      const photosCol = collection(db, 'little_space_rooms', roomCode, 'photos');
+      unsubPhotos = onSnapshot(
+        photosCol,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          roomPhotos = list;
+          renderPhotos();
+        },
+        (error) => console.error('Photos snapshot error:', error)
+      );
+    }
+
+    async function saveRoomData(toastMsg = 'Saved & Synced!', skipRender = false) {
+      if (!skipRender) {
+        pendingTodayRender = false;
+        renderAll();
+      }
+      if (!db || !isUnlocked) {
+        if (toastMsg) showToast(toastMsg);
+        return;
+      }
+      try {
+        const roomRef = doc(db, 'little_space_rooms', roomCode);
+        await setDoc(roomRef, roomData, { merge: true });
+        if (toastMsg) showToast(toastMsg);
+      } catch (err) {
+        console.error('Save error:', err);
+        showToast('Sync paused — check Firestore rules');
+      }
+    }
+
+    // =========================================================================
+    // 5. CALENDAR NAVIGATION & ARCHIVE
+    // =========================================================================
+    function selectDate(newDateKey, { openLetter = false, switchToForYou = false } = {}) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(newDateKey)) return;
+      const todayKey = getTodayKey();
+      const clamped = newDateKey > todayKey ? todayKey : newDateKey;
+
+      // Flush any unsaved debounced Today input before switching dates
+      if (todayInputSaveTimer) {
+        clearTimeout(todayInputSaveTimer);
+        todayInputSaveTimer = null;
+        saveRoomData(null, true);
+      }
+
+      selectedDate = clamped;
+
+      if (switchToForYou) {
+        switchTab('for-you');
+      }
+      if (openLetter && !isScrollOpen) {
+        setScrollOpen(true);
+      }
+
+      renderAll();
+    }
+
+    function renderCalendarBar() {
+      const todayKey = getTodayKey();
+      const isToday = selectedDate === todayKey;
+      const savedDates = Object.keys(roomData.days || {}).sort().reverse();
+
+      document.getElementById('cal-date-display').textContent = formatDisplayDate(selectedDate, 'short');
+
+      const badge = document.getElementById('cal-day-badge');
+      if (isToday) {
+        badge.textContent = 'Today';
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rosewood/10 text-rosewood';
+      } else {
+        badge.textContent = 'Archive';
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lavender/20 text-lavender';
+      }
+
+      const picker = document.getElementById('cal-date-picker');
+      picker.max = todayKey;
+      picker.value = selectedDate;
+
+      document.getElementById('cal-next-btn').disabled = isToday;
+      document.getElementById('cal-today-btn').classList.toggle('hidden', isToday);
+      document.getElementById('archive-count-pill').textContent = String(savedDates.length);
+    }
+
+    function renderArchiveModal() {
+      const listEl = document.getElementById('archive-list');
+      const todayKey = getTodayKey();
+      const savedDates = Object.keys(roomData.days || {}).sort().reverse();
+
+      if (savedDates.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl bg-linen border border-rosewood/10">
+            <p class="text-sm font-semibold text-ink">No saved days yet</p>
+            <p class="text-xs text-muted mt-1">Once you edit a letter or update Today's Board, each date appears here automatically.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = savedDates.map((dateKey) => {
+        const day = getDayData(dateKey);
+        const isCurrent = dateKey === selectedDate;
+        const isToday = dateKey === todayKey;
+        const letterPreview = (day.forYou.letter || '').replace(/\s+/g, ' ').trim();
+        const shortPreview = letterPreview.length > 110 ? letterPreview.slice(0, 110) + '…' : letterPreview;
+        const agendaCount = (day.today.p1.agenda?.length || 0) + (day.today.p2.agenda?.length || 0);
+        const songCount = (day.todaysMusic.p1?.length || 0) + (day.todaysMusic.p2?.length || 0);
+
+        return `
+          <button type="button" data-archive-date="${escapeAttr(dateKey)}"
+            class="w-full text-left p-4 rounded-2xl border transition ${
+              isCurrent
+                ? 'bg-rosewood/5 border-rosewood/45 ring-2 ring-rosewood/15'
+                : 'bg-linen border-rosewood/10 hover:border-rosewood/35 hover:bg-white'
+            }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-serif text-lg font-bold text-ink">${escapeHtml(formatDisplayDate(dateKey, 'short'))}</span>
+                ${isToday ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rosewood text-white">Today</span>' : ''}
+                ${isCurrent ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sunflower/30 text-amber-950">Viewing</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-muted shrink-0">
+                ${day.forYou.isCustom ? '<span title="Custom letter saved">💌</span>' : ''}
+                ${agendaCount > 0 ? `<span title="${agendaCount} agenda items">📝 ${agendaCount}</span>` : ''}
+                ${songCount > 0 ? `<span title="${songCount} daily songs">🎧 ${songCount}</span>` : ''}
+              </div>
+            </div>
+            <p class="text-xs font-semibold text-rosewood truncate">${escapeHtml(day.forYou.headline)}</p>
+            <p class="text-xs text-muted mt-1 leading-relaxed line-clamp-2">${escapeHtml(shortPreview)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. MEDIA / SPOTIFY / YOUTUBE EMBED HELPERS
+    // =========================================================================
+    function getSpotifyEmbedUrl(rawUrl) {
+      const url = normalizeUrl(rawUrl);
+      if (!url) return null;
+      const match = url.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode)\/([a-zA-Z0-9]+)/i);
+      if (!match) return null;
+      return `https://open.spotify.com/embed/${match[1].toLowerCase()}/${match[2]}?utm_source=generator&theme=0`;
+    }
+
+    function getYouTubeId(rawUrl) {
+      const url = normalizeUrl(rawUrl);
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|music\.youtube\.com\/watch\?v=|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/i);
+      return match ? match[1] : null;
+    }
+
+    function isSpotifyUrl(rawUrl) {
+      return /(?:open\.)?spotify\.(?:com|link)/i.test(String(rawUrl || ''));
+    }
+
+    async function fetchSpotifyTitle(rawUrl) {
+      const url = normalizeUrl(rawUrl);
+      if (!url || !isSpotifyUrl(url)) return '';
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 1800);
+        const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return '';
+        const data = await res.json();
+        return (data.title || '').trim();
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function renderSongMediaBlock(rawLink) {
+      const safeLink = normalizeUrl(rawLink);
+      if (!safeLink) return '';
+
+      const spotifyEmbed = getSpotifyEmbedUrl(safeLink);
+      if (spotifyEmbed) {
+        return `
+          <div class="mt-2.5 space-y-1.5">
+            <iframe
+              src="${escapeAttr(spotifyEmbed)}"
+              width="100%"
+              height="80"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              class="rounded-xl shadow-sm bg-ink/5"></iframe>
+            <div class="flex justify-end">
+              <a href="${escapeAttr(safeLink)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline">
+                <span>Open full track in Spotify ↗</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      const ytId = getYouTubeId(safeLink);
+      if (ytId) {
+        return `
+          <div class="mt-2 space-y-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" data-action="toggle-yt-embed" data-ytid="${escapeAttr(ytId)}"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rosewood/10 text-rosewood text-[11px] font-semibold hover:bg-rosewood hover:text-white transition">
+                ▶ Play Here
+              </button>
+              <a href="${escapeAttr(safeLink)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-[11px] font-semibold text-berry hover:underline">
+                Open in YouTube ↗
+              </a>
+            </div>
+            <div class="yt-embed-slot hidden"></div>
+          </div>
+        `;
+      }
+
+      const label = isSpotifyUrl(safeLink) ? 'Open in Spotify ↗' : 'Listen ↗';
+      return `
+        <a href="${escapeAttr(safeLink)}" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-xs font-semibold text-berry hover:underline mt-1.5">
+          ${label}
+        </a>
+      `;
+    }
+
+    // =========================================================================
+    // 7. PARTNER SWITCHER & ENTRY GATE LOGIC
+    // =========================================================================
+    function setActivePartner(partnerKey, notify = false) {
+      activePartner = partnerKey === 'p2' ? 'p2' : 'p1';
+      safeStorageSet('ols_active_partner', activePartner);
+      updateGatePartnerButtons();
+      if (isUnlocked) {
+        document.getElementById('tc-who').value = activePartner;
+        renderAll();
+        if (notify) showToast(`Switched to ${roomData.names[activePartner]}`);
+      }
+    }
+
+    function updateGatePartnerButtons() {
+      const g1 = document.getElementById('gate-pick-p1');
+      const g2 = document.getElementById('gate-pick-p2');
+      g1.className = `py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+        activePartner === 'p1' ? 'bg-rosewood text-white border-rosewood shadow-sm' : 'bg-linen text-ink border-rosewood/20 hover:border-rosewood/40'
+      }`;
+      g2.className = `py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+        activePartner === 'p2' ? 'bg-rosewood text-white border-rosewood shadow-sm' : 'bg-linen text-ink border-rosewood/20 hover:border-rosewood/40'
+      }`;
+    }
+
+    function lockBackToGate() {
+      isUnlocked = false;
+      if (unsubRoom) { unsubRoom(); unsubRoom = null; }
+      if (unsubPhotos) { unsubPhotos(); unsubPhotos = null; }
+      document.getElementById('room-modal').classList.add('hidden');
+      document.getElementById('app-shell').classList.add('blur-md', 'pointer-events-none', 'select-none');
+      document.getElementById('gate-room-code').value = roomCode;
+      document.getElementById('entry-gate-modal').classList.remove('hidden');
+      updateGatePartnerButtons();
+    }
+
+    // =========================================================================
+    // 8. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderHeaderAndModal();
+      renderCalendarBar();
+      renderTabForYou();
+      renderTabToday();
+      renderTabMemories();
+      renderTabMusicUs();
+    }
+
+    function renderHeaderAndModal() {
+      document.getElementById('header-partner-name').textContent = roomData.names[activePartner];
+      document.getElementById('header-room-code').textContent = isUnlocked ? roomCode : 'locked';
+
+      const h1 = document.getElementById('header-switch-p1');
+      const h2 = document.getElementById('header-switch-p2');
+      h1.textContent = roomData.names.p1;
+      h2.textContent = roomData.names.p2;
+      h1.className = `px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all ${
+        activePartner === 'p1' ? 'bg-rosewood text-white shadow-sm' : 'text-muted hover:text-ink'
+      }`;
+      h2.className = `px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all ${
+        activePartner === 'p2' ? 'bg-rosewood text-white shadow-sm' : 'text-muted hover:text-ink'
+      }`;
+
+      const roomModalOpen = !document.getElementById('room-modal').classList.contains('hidden');
+      if (!roomModalOpen) {
+        document.getElementById('room-code-input').value = roomCode;
+        document.getElementById('name-p1-input').value = roomData.names.p1;
+        document.getElementById('name-p2-input').value = roomData.names.p2;
+      }
+
+      const p1Btn = document.getElementById('pick-p1-btn');
+      const p2Btn = document.getElementById('pick-p2-btn');
+      p1Btn.textContent = `Partner 1 (${roomData.names.p1})`;
+      p2Btn.textContent = `Partner 2 (${roomData.names.p2})`;
+      p1Btn.className = `py-2 rounded-xl text-xs font-bold border transition ${activePartner === 'p1' ? 'bg-rosewood text-white border-rosewood' : 'bg-linen text-ink border-rosewood/15'}`;
+      p2Btn.className = `py-2 rounded-xl text-xs font-bold border transition ${activePartner === 'p2' ? 'bg-rosewood text-white border-rosewood' : 'bg-linen text-ink border-rosewood/15'}`;
+
+      const tcWho = document.getElementById('tc-who');
+      tcWho.options[0].textContent = roomData.names.p1;
+      tcWho.options[1].textContent = roomData.names.p2;
+      if (!tcWhoInitialized) {
+        tcWho.value = activePartner;
+        tcWhoInitialized = true;
+      }
+    }
+
+    function renderTabForYou() {
+      const day = getDayData(selectedDate);
+      const isToday = selectedDate === getTodayKey();
+      const niceDate = formatDisplayDate(selectedDate, 'short');
+
+      document.getElementById('hero-headline').textContent = day.forYou.headline;
+      document.getElementById('letter-content-display').textContent = day.forYou.letter;
+      document.getElementById('for-you-date-pill').textContent = isToday ? 'Only For You • Today' : `Letter Archive • ${niceDate}`;
+      document.getElementById('parchment-footer-date').textContent = `Written for ${niceDate} ♥`;
+
+      const statusText = document.getElementById('letter-status-text');
+      if (day.forYou.isCustom) {
+        statusText.textContent = isToday ? 'Custom letter saved for today' : `Saved letter from ${niceDate}`;
+      } else {
+        statusText.textContent = isToday ? 'Default stock letter (tap Edit to personalize)' : `Stock letter (nothing custom written on ${niceDate})`;
+      }
+    }
+
+    function renderTabToday() {
+      const day = getDayData(selectedDate);
+      const isToday = selectedDate === getTodayKey();
+
+      document.getElementById('today-board-heading').textContent = isToday ? "Today's Board" : `Board — ${formatDisplayDate(selectedDate, 'short')}`;
+      document.getElementById('today-date-label').textContent = formatDisplayDate(selectedDate, 'long');
+
+      const grid = document.getElementById('today-partners-grid');
+      const focusedEl = document.activeElement;
+      const isTypingInGrid = focusedEl && grid.contains(focusedEl) && focusedEl.tagName === 'INPUT';
+
+      if (isTypingInGrid) {
+        pendingTodayRender = true;
+      } else {
+        pendingTodayRender = false;
+        grid.innerHTML = ['p1', 'p2'].map((key) => {
+          const pData = day.today[key];
+          const pName = escapeHtml(roomData.names[key]);
+          const isMe = activePartner === key;
+          const moodObj = MOOD_OPTIONS.find((m) => m.id === pData.mood) || MOOD_OPTIONS[0];
+          const agendaList = Array.isArray(pData.agenda) ? pData.agenda : [];
+
+          return `
+            <div class="bg-white rounded-3xl border ${isMe ? 'border-rosewood/35 ring-2 ring-rosewood/15' : 'border-rosewood/10'} shadow-sm p-5 flex flex-col gap-4 transition-all">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-full ${key === 'p1' ? 'bg-rosewood/10' : 'bg-lavender/15'} flex items-center justify-center text-lg">${moodObj.emoji}</span>
+                  <div>
+                    <h3 class="font-serif text-2xl font-bold text-ink leading-none">${pName}</h3>
+                    <span class="text-[11px] font-semibold text-muted">${moodObj.label}</span>
+                  </div>
+                </div>
+                ${isMe ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rosewood/10 text-rosewood">You</span>' : ''}
+              </div>
+
+              <!-- Mood Selector + Custom Text -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Mood</label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${MOOD_OPTIONS.map((m) => `
+                    <button data-action="set-mood" data-partner="${key}" data-mood="${m.id}"
+                      class="px-2.5 py-1 rounded-full text-xs font-medium border transition ${pData.mood === m.id ? 'bg-rosewood text-white border-rosewood shadow-sm' : 'bg-linen text-ink border-rosewood/10 hover:border-rosewood/30'}">
+                      ${m.emoji} ${m.label}
+                    </button>
+                  `).join('')}
+                </div>
+                <input data-action="edit-status" data-partner="${key}" type="text" value="${escapeAttr(pData.status || '')}" placeholder="Custom mood note..."
+                  class="mt-2.5 w-full px-3.5 py-2 rounded-xl bg-linen border border-rosewood/10 text-xs sm:text-sm text-ink focus:outline-none focus:border-rosewood" />
+              </div>
+
+              <!-- Approximate Free Time -->
+              <div class="p-3.5 rounded-2xl bg-sunflower/15 border border-sunflower/30">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-900/80 mb-1">⏳ Approximate Free Time</label>
+                <input data-action="edit-freetime" data-partner="${key}" type="text" value="${escapeAttr(pData.freeTime || '')}" placeholder="e.g., Around 8:30 PM"
+                  class="w-full bg-white/90 px-3 py-1.5 rounded-xl border border-sunflower/40 text-sm font-semibold text-ink focus:outline-none focus:border-rosewood" />
+              </div>
+
+              <!-- Agenda -->
+              <div class="flex-1 flex flex-col">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-2">📝 Agenda</label>
+                <div class="space-y-1.5 mb-3">
+                  ${agendaList.length === 0 ? '<p class="text-xs text-muted italic">No tasks yet for this day.</p>' : ''}
+                  ${agendaList.map((item) => `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-linen/80 border border-rosewood/5">
+                      <button data-action="toggle-agenda" data-partner="${key}" data-id="${escapeAttr(item.id)}" class="flex items-center gap-2.5 text-left flex-1">
+                        <span class="w-4 h-4 rounded-md border flex items-center justify-center text-[10px] shrink-0 ${item.done ? 'bg-rosewood border-rosewood text-white' : 'border-rosewood/30 bg-white'}">${item.done ? '✓' : ''}</span>
+                        <span class="text-xs sm:text-sm ${item.done ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(item.text)}</span>
+                      </button>
+                      <button data-action="delete-agenda" data-partner="${key}" data-id="${escapeAttr(item.id)}" class="text-muted/60 hover:text-rosewood text-sm px-1">&times;</button>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <form data-action="add-agenda" data-partner="${key}" class="mt-auto flex gap-1.5">
+                  <input type="text" required placeholder="Add task to agenda..." class="flex-1 px-3 py-2 rounded-xl bg-linen border border-rosewood/15 text-xs focus:outline-none focus:border-rosewood" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-rosewood transition">Add</button>
+                </form>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Time Changes Feed
+      const tcList = document.getElementById('time-changes-list');
+      const changes = Array.isArray(day.today.timeChanges) ? day.today.timeChanges : [];
+      tcList.innerHTML = changes.length === 0
+        ? '<p class="text-xs text-muted italic text-center py-4">No time changes logged for this day.</p>'
+        : changes.map((tc) => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-2xl bg-linen border border-rosewood/10">
+              <div class="space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-rosewood">${escapeHtml(roomData.names[tc.authorKey] || 'Partner')}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sunflower/25 text-amber-950">→ ${escapeHtml(tc.newTime)}</span>
+                  <span class="text-[11px] text-muted">${escapeHtml(tc.timestamp || '')}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink">${escapeHtml(tc.reason)}</p>
+              </div>
+              <button data-action="delete-tc" data-id="${escapeAttr(tc.id)}" class="text-xs text-muted/60 hover:text-rosewood self-end sm:self-center">Remove</button>
+            </div>
+          `).join('');
+    }
+
+    function renderTabMemories() {
+      const chimesGrid = document.getElementById('chimes-grid');
+      const chimes = Array.isArray(roomData.memories.chimes) ? roomData.memories.chimes : [];
+      chimesGrid.innerHTML = chimes.length === 0
+        ? '<p class="text-xs text-muted italic col-span-full text-center py-4">No chimes yet — drop the first one above ✨</p>'
+        : chimes.map((c) => `
+            <div class="bg-white/95 rounded-2xl p-4 border border-lavender/25 shadow-sm flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <p class="font-serif text-lg leading-snug text-ink">"${escapeHtml(c.text)}"</p>
+                <button data-action="delete-chime" data-id="${escapeAttr(c.id)}" class="text-muted/60 hover:text-rosewood text-sm leading-none shrink-0">&times;</button>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-muted pt-2 border-t border-lavender/10">
+                <span class="font-semibold text-rosewood">— ${escapeHtml(roomData.names[c.authorKey] || 'Partner')}</span>
+                <span>${escapeHtml(c.timestamp || '')}</span>
+              </div>
+            </div>
+          `).join('');
+
+      renderPhotos();
+
+      const songsGrid = document.getElementById('memsongs-grid');
+      const songs = Array.isArray(roomData.memories.songs) ? roomData.memories.songs : [];
+      songsGrid.innerHTML = songs.length === 0
+        ? '<p class="text-xs text-muted italic col-span-full text-center py-4">Add a song tied to a favorite memory.</p>'
+        : songs.map((s) => `
+            <div class="p-4 rounded-2xl bg-linen border border-rosewood/10 flex flex-col justify-between gap-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-serif text-xl font-bold text-ink leading-tight">${escapeHtml(s.title)}</h4>
+                  ${s.artist ? `<p class="text-xs font-semibold text-rosewood">${escapeHtml(s.artist)}</p>` : ''}
+                </div>
+                <button data-action="delete-memsong" data-id="${escapeAttr(s.id)}" class="text-muted/60 hover:text-rosewood text-sm">&times;</button>
+              </div>
+              <p class="text-xs sm:text-sm text-muted italic">"${escapeHtml(s.memory)}"</p>
+              ${renderSongMediaBlock(s.link)}
+            </div>
+          `).join('');
+    }
+
+    function renderPhotos() {
+      const photosGrid = document.getElementById('photos-grid');
+      if (!photosGrid) return;
+      photosGrid.innerHTML = roomPhotos.length === 0
+        ? '<p class="text-xs text-muted italic col-span-full text-center py-6">No polaroids pinned yet. Click "+ Add Polaroid" to share a memory!</p>'
+        : roomPhotos.map((p, idx) => `
+            <div class="polaroid p-3 pb-4 rounded-xl cursor-pointer relative group" style="transform: rotate(${idx % 2 === 0 ? '-1deg' : '1.2deg'});" data-action="open-lightbox" data-id="${escapeAttr(p.id)}">
+              <button data-action="delete-photo" data-id="${escapeAttr(p.id)}" aria-label="Delete photo" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-ink/70 text-white text-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition flex items-center justify-center hover:bg-rosewood">&times;</button>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-linen mb-2.5">
+                <img src="${escapeAttr(p.src)}" alt="${escapeAttr(p.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/FBF3E4/8B2635?text=Our+Memory'" />
+              </div>
+              <p class="font-hand text-xl text-ink leading-tight">${escapeHtml(p.caption)}</p>
+            </div>
+          `).join('');
+    }
+
+    function renderTabMusicUs() {
+      const day = getDayData(selectedDate);
+      const isToday = selectedDate === getTodayKey();
+
+      document.getElementById('daily-music-heading').innerHTML = isToday
+        ? '<span>🎧</span> Today\'s Music'
+        : `<span>🎧</span> Music — ${escapeHtml(formatDisplayDate(selectedDate, 'short'))}`;
+
+      const musicGrid = document.getElementById('todays-music-grid');
+      const focusedMusic = document.activeElement && musicGrid.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
+      if (!focusedMusic) {
+        musicGrid.innerHTML = ['p1', 'p2'].map((key) => {
+          const list = Array.isArray(day.todaysMusic[key]) ? day.todaysMusic[key] : [];
+          return `
+            <div class="p-4 rounded-2xl bg-linen border border-rosewood/10 flex flex-col gap-3">
+              <h4 class="font-serif text-xl font-bold text-ink">${escapeHtml(roomData.names[key])}'s Music</h4>
+              <div class="space-y-2.5">
+                ${list.length === 0 ? '<p class="text-xs text-muted italic">Nothing posted for this day.</p>' : ''}
+                ${list.map((song) => `
+                  <div class="p-3 rounded-xl bg-white border border-rosewood/10">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="text-sm font-bold text-ink">
+                        ${escapeHtml(song.title)}
+                        ${song.artist ? `<span class="font-normal text-muted"> — ${escapeHtml(song.artist)}</span>` : ''}
+                      </div>
+                      <button data-action="delete-today-song" data-partner="${key}" data-id="${escapeAttr(song.id)}" class="text-muted/60 hover:text-rosewood text-sm shrink-0">&times;</button>
+                    </div>
+                    ${renderSongMediaBlock(song.link)}
+                  </div>
+                `).join('')}
+              </div>
+              <form data-action="add-today-song" data-partner="${key}" class="mt-auto space-y-2 pt-2 border-t border-rosewood/10">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input name="title" type="text" placeholder="Track name (optional if Spotify)" class="px-3 py-1.5 rounded-xl bg-white border border-rosewood/15 text-xs focus:outline-none focus:border-rosewood" />
+                  <input name="artist" type="text" placeholder="Artist (optional)" class="px-3 py-1.5 rounded-xl bg-white border border-rosewood/15 text-xs focus:outline-none focus:border-rosewood" />
+                </div>
+                <div class="flex gap-1.5">
+                  <input name="link" type="text" inputmode="url" placeholder="Paste Spotify or YouTube link..." class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-rosewood/15 text-xs focus:outline-none focus:border-rosewood" />
+                  <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-rosewood text-white text-xs font-semibold hover:bg-berry transition">Post</button>
+                </div>
+              </form>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const likesGrid = document.getElementById('what-i-like-grid');
+      const focusedLikes = document.activeElement && likesGrid.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
+      if (!focusedLikes) {
+        likesGrid.innerHTML = ['p1', 'p2'].map((key) => {
+          const items = Array.isArray(roomData.musicUs.whatILike[key]) ? roomData.musicUs.whatILike[key] : [];
+          return `
+            <div class="p-4 rounded-2xl bg-linen border border-rosewood/10 flex flex-col gap-3">
+              <h4 class="font-serif text-xl font-bold text-ink">Things ${escapeHtml(roomData.names[key])} Likes</h4>
+              <div class="flex flex-wrap gap-2">
+                ${items.length === 0 ? '<p class="text-xs text-muted italic">Nothing added yet.</p>' : ''}
+                ${items.map((item, idx) => `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-lavender/30 text-xs font-medium text-ink shadow-sm">
+                    <span>${escapeHtml(item)}</span>
+                    <button data-action="delete-like" data-partner="${key}" data-index="${idx}" class="text-muted/60 hover:text-rosewood font-bold">&times;</button>
+                  </span>
+                `).join('')}
+              </div>
+              <form data-action="add-like" data-partner="${key}" class="mt-auto flex gap-1.5 pt-2">
+                <input type="text" required placeholder="Add food, show, gesture, vibe..." class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-rosewood/15 text-xs focus:outline-none focus:border-rosewood" />
+                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-lavender text-white text-xs font-semibold hover:bg-lavender/90 transition">Add</button>
+              </form>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const about = roomData.musicUs.aboutUs;
+      document.getElementById('about-us-grid').innerHTML = `
+        <div class="p-4 rounded-2xl bg-white/95 border border-rosewood/10">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood">✨ Our Story</span>
+          <p class="text-sm text-ink mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(about.story)}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/95 border border-rosewood/10">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood">😂 Inside Jokes</span>
+          <p class="text-sm text-ink mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(about.jokes)}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/95 border border-rosewood/10">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood">🤞 Little Promises</span>
+          <p class="text-sm text-ink mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(about.promises)}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+
+    // Entry Gate Events
+    document.getElementById('gate-pick-p1').addEventListener('click', () => setActivePartner('p1'));
+    document.getElementById('gate-pick-p2').addEventListener('click', () => setActivePartner('p2'));
+    document.getElementById('entry-gate-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawCode = document.getElementById('gate-room-code').value;
+      const clean = sanitizeRoomCode(rawCode);
+      if (!clean) {
+        showToast('Enter a valid room code');
+        return;
+      }
+      isUnlocked = true;
+      selectedDate = getTodayKey();
+      document.getElementById('entry-gate-modal').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('blur-md', 'pointer-events-none', 'select-none');
+      tcWhoInitialized = false;
+      renderAll();
+      await subscribeToRoom(clean);
+      showToast(`Entered room: ${clean}`);
+    });
+
+    // Active Header Him / Her Toggle
+    document.getElementById('header-switch-p1').addEventListener('click', () => setActivePartner('p1', true));
+    document.getElementById('header-switch-p2').addEventListener('click', () => setActivePartner('p2', true));
+
+    // Calendar Navigation Events
+    document.getElementById('cal-prev-btn').addEventListener('click', () => {
+      selectDate(shiftDateKey(selectedDate, -1));
+    });
+    document.getElementById('cal-next-btn').addEventListener('click', () => {
+      selectDate(shiftDateKey(selectedDate, 1));
+    });
+    document.getElementById('cal-date-picker').addEventListener('change', (e) => {
+      if (e.target.value) selectDate(e.target.value);
+    });
+    document.getElementById('cal-today-btn').addEventListener('click', () => {
+      selectDate(getTodayKey());
+    });
+
+    document.getElementById('open-archive-btn').addEventListener('click', () => {
+      renderArchiveModal();
+      document.getElementById('archive-modal').classList.remove('hidden');
+    });
+    document.getElementById('close-archive-modal').addEventListener('click', () => {
+      document.getElementById('archive-modal').classList.add('hidden');
+    });
+    document.getElementById('archive-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-archive-date]');
+      if (!btn) return;
+      document.getElementById('archive-modal').classList.add('hidden');
+      selectDate(btn.dataset.archiveDate, { openLetter: true, switchToForYou: true });
+    });
+
+    // Tab Switching
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        const isActive = b.dataset.tab === activeTab;
+        b.className = `tab-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          isActive ? 'bg-rosewood text-white shadow-sm' : 'text-muted hover:text-ink hover:bg-rosewood/5'
+        }`;
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${activeTab}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Wax-Sealed Scroll Toggle
+    function setScrollOpen(open) {
+      isScrollOpen = open;
+      const body = document.getElementById('parchment-body');
+      const seal = document.getElementById('wax-seal-badge');
+      const prompt = document.getElementById('scroll-prompt-text');
+      if (isScrollOpen) {
+        body.classList.add('is-open');
+        seal.style.opacity = '0';
+        seal.style.transform = 'scale(0.5)';
+        prompt.textContent = 'Letter Unrolled';
+      } else {
+        body.classList.remove('is-open');
+        seal.style.opacity = '1';
+        seal.style.transform = 'scale(1)';
+        prompt.textContent = 'Tap wax seal to unroll letter';
+      }
+    }
+
+    document.getElementById('scroll-trigger').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setScrollOpen(!isScrollOpen);
+    });
+    document.getElementById('scroll-trigger').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setScrollOpen(!isScrollOpen);
+      }
+    });
+    document.getElementById('scroll-bottom-roller').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setScrollOpen(!isScrollOpen);
+    });
+    document.getElementById('roll-up-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isScrollOpen) setScrollOpen(false);
+    });
+
+    // Close modals when tapping backdrop
+    ['archive-modal', 'edit-letter-modal', 'room-modal', 'about-us-modal', 'lightbox-modal'].forEach((modalId) => {
+      const modal = document.getElementById(modalId);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    });
+
+    // Edit Headline & Letter Modal
+    function updateLetterCounter() {
+      const text = document.getElementById('input-letter-body').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('letter-length-counter').textContent = `${words} word${words === 1 ? '' : 's'} • ${text.length} chars`;
+    }
+
+    document.getElementById('input-letter-body').addEventListener('input', updateLetterCounter);
+
+    document.getElementById('edit-letter-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const day = getDayData(selectedDate);
+      document.getElementById('edit-letter-date-note').textContent = `Editing entry for ${formatDisplayDate(selectedDate, 'long')}`;
+      document.getElementById('input-hero-headline').value = day.forYou.headline;
+      document.getElementById('input-letter-body').value = day.forYou.letter;
+      document.getElementById('input-save-as-stock').checked = false;
+      updateLetterCounter();
+      document.getElementById('edit-letter-modal').classList.remove('hidden');
+    });
+    document.getElementById('close-edit-letter').addEventListener('click', () => document.getElementById('edit-letter-modal').classList.add('hidden'));
+    document.getElementById('cancel-edit-letter').addEventListener('click', () => document.getElementById('edit-letter-modal').classList.add('hidden'));
+    document.getElementById('edit-letter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const headline = document.getElementById('input-hero-headline').value.trim();
+      const letter = document.getElementById('input-letter-body').value.trim();
+      const saveAsStock = document.getElementById('input-save-as-stock').checked;
+
+      const day = ensureDayData(selectedDate);
+      day.forYou.headline = headline;
+      day.forYou.letter = letter;
+      day.forYou.isCustom = true;
+
+      if (saveAsStock) {
+        roomData.stockForYou = { headline, letter };
+      }
+
+      document.getElementById('edit-letter-modal').classList.add('hidden');
+      setScrollOpen(true);
+      saveRoomData(saveAsStock ? 'Saved for this day & updated stock letter! 💌' : `Saved letter for ${formatDisplayDate(selectedDate, 'short')}! 💌`);
+    });
+
+    // Room & Sync Modal
+    document.getElementById('open-room-modal-btn').addEventListener('click', () => {
+      document.getElementById('room-code-input').value = roomCode;
+      document.getElementById('name-p1-input').value = roomData.names.p1;
+      document.getElementById('name-p2-input').value = roomData.names.p2;
+      renderHeaderAndModal();
+      document.getElementById('room-modal').classList.remove('hidden');
+    });
+    document.getElementById('close-room-modal').addEventListener('click', () => document.getElementById('room-modal').classList.add('hidden'));
+
+    document.getElementById('copy-site-link-btn').addEventListener('click', async () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Site link copied! 💌');
+      } catch (_) {
+        window.prompt('Copy this link:', shareUrl);
+      }
+    });
+
+    document.getElementById('copy-room-code-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(roomCode);
+        showToast(`Room code copied: ${roomCode}`);
+      } catch (_) {
+        window.prompt('Copy room code:', roomCode);
+      }
+    });
+
+    document.getElementById('switch-room-btn').addEventListener('click', () => {
+      const val = sanitizeRoomCode(document.getElementById('room-code-input').value);
+      if (!val) return;
+      selectedDate = getTodayKey();
+      subscribeToRoom(val);
+      document.getElementById('room-modal').classList.add('hidden');
+      showToast(`Switched to room: ${val}`);
+    });
+
+    document.getElementById('pick-p1-btn').addEventListener('click', () => setActivePartner('p1', true));
+    document.getElementById('pick-p2-btn').addEventListener('click', () => setActivePartner('p2', true));
+    document.getElementById('save-names-btn').addEventListener('click', () => {
+      roomData.names.p1 = document.getElementById('name-p1-input').value.trim() || 'Him';
+      roomData.names.p2 = document.getElementById('name-p2-input').value.trim() || 'Her';
+      document.getElementById('room-modal').classList.add('hidden');
+      saveRoomData('Names Saved & Synced!');
+    });
+    document.getElementById('lock-room-btn').addEventListener('click', lockBackToGate);
+
+    // Tab 2: Today Delegated Events (Calendar-scoped)
+    const todayPartnersGrid = document.getElementById('today-partners-grid');
+
+    document.getElementById('tab-today').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const p = btn.dataset.partner;
+      const day = ensureDayData(selectedDate);
+
+      if (btn.dataset.action === 'set-mood') {
+        day.today[p].mood = btn.dataset.mood;
+        saveRoomData();
+      } else if (btn.dataset.action === 'toggle-agenda') {
+        const list = Array.isArray(day.today[p].agenda) ? day.today[p].agenda : [];
+        const item = list.find((a) => a.id === btn.dataset.id);
+        if (item) { item.done = !item.done; saveRoomData(); }
+      } else if (btn.dataset.action === 'delete-agenda') {
+        day.today[p].agenda = (day.today[p].agenda || []).filter((a) => a.id !== btn.dataset.id);
+        saveRoomData();
+      } else if (btn.dataset.action === 'delete-tc') {
+        day.today.timeChanges = (day.today.timeChanges || []).filter((t) => t.id !== btn.dataset.id);
+        saveRoomData();
+      }
+    });
+
+    todayPartnersGrid.addEventListener('input', (e) => {
+      const input = e.target.closest('[data-action]');
+      if (!input) return;
+      const p = input.dataset.partner;
+      const day = ensureDayData(selectedDate);
+
+      if (input.dataset.action === 'edit-status') {
+        day.today[p].status = input.value;
+      } else if (input.dataset.action === 'edit-freetime') {
+        day.today[p].freeTime = input.value;
+      } else {
+        return;
+      }
+      clearTimeout(todayInputSaveTimer);
+      todayInputSaveTimer = setTimeout(() => {
+        todayInputSaveTimer = null;
+        saveRoomData(null, true);
+      }, 650);
+    });
+
+    todayPartnersGrid.addEventListener('change', (e) => {
+      const input = e.target.closest('[data-action]');
+      if (!input) return;
+      const p = input.dataset.partner;
+      const day = ensureDayData(selectedDate);
+
+      if (input.dataset.action === 'edit-status') {
+        clearTimeout(todayInputSaveTimer);
+        todayInputSaveTimer = null;
+        day.today[p].status = input.value.trim();
+        saveRoomData('Saved & Synced!', true);
+      } else if (input.dataset.action === 'edit-freetime') {
+        clearTimeout(todayInputSaveTimer);
+        todayInputSaveTimer = null;
+        day.today[p].freeTime = input.value.trim();
+        saveRoomData('Saved & Synced!', true);
+      }
+    });
+
+    todayPartnersGrid.addEventListener('focusout', () => {
+      setTimeout(() => {
+        if (pendingTodayRender && !(document.activeElement && todayPartnersGrid.contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) {
+          renderTabToday();
+        }
+      }, 200);
+    });
+
+    document.getElementById('tab-today').addEventListener('submit', (e) => {
+      const form = e.target.closest('[data-action="add-agenda"]');
+      if (!form) return;
+      e.preventDefault();
+      const p = form.dataset.partner;
+      const input = form.querySelector('input');
+      const text = input.value.trim();
+      if (!text) return;
+      const day = ensureDayData(selectedDate);
+      if (!Array.isArray(day.today[p].agenda)) day.today[p].agenda = [];
+      day.today[p].agenda.push({ id: 'ag_' + Date.now(), text, done: false });
+      input.value = '';
+      if (document.activeElement === input) input.blur();
+      saveRoomData();
+    });
+
+    document.getElementById('time-change-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const who = document.getElementById('tc-who').value;
+      const newTime = document.getElementById('tc-new-time').value.trim();
+      const reason = document.getElementById('tc-reason').value.trim();
+      if (!newTime || !reason) return;
+
+      const day = ensureDayData(selectedDate);
+      const timeStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      day.today[who].freeTime = newTime;
+      if (!Array.isArray(day.today.timeChanges)) day.today.timeChanges = [];
+      day.today.timeChanges.unshift({
+        id: 'tc_' + Date.now(),
+        authorKey: who,
+        newTime,
+        reason,
+        timestamp: `${formatDisplayDate(selectedDate, 'short')}, ${timeStr}`,
+      });
+      document.getElementById('tc-new-time').value = '';
+      document.getElementById('tc-reason').value = '';
+      saveRoomData('Free time updated & logged!');
+    });
+
+    // Tab 3: Memories (Shared Across All Days)
+    document.getElementById('add-chime-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = document.getElementById('chime-text').value.trim();
+      if (!text) return;
+      const timeStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      if (!Array.isArray(roomData.memories.chimes)) roomData.memories.chimes = [];
+      roomData.memories.chimes.unshift({
+        id: 'ch_' + Date.now(),
+        text,
+        authorKey: activePartner,
+        timestamp: `${formatDisplayDate(getTodayKey(), 'short')}, ${timeStr}`,
+      });
+      e.target.reset();
+      saveRoomData('Chime dropped ✨');
+    });
+
+    document.getElementById('toggle-photo-form').addEventListener('click', () => document.getElementById('add-photo-form').classList.toggle('hidden'));
+    document.getElementById('cancel-photo-btn').addEventListener('click', () => document.getElementById('add-photo-form').classList.add('hidden'));
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_W = 600;
+            const scale = Math.min(1, MAX_W / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.68));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('add-photo-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('photo-file-input');
+      const rawUrl = document.getElementById('photo-url-input').value.trim();
+      const caption = document.getElementById('photo-caption-input').value.trim();
+
+      let src = normalizeUrl(rawUrl);
+      if (fileInput.files && fileInput.files[0]) {
+        try { src = await compressImageFile(fileInput.files[0]); }
+        catch (err) { showToast('Could not process image'); return; }
+      }
+      if (!src) { showToast('Choose a photo or paste an image URL'); return; }
+
+      const photoObj = { roomCode, src, caption, authorKey: activePartner, createdAt: Date.now() };
+      if (db && isUnlocked) {
+        try {
+          await addDoc(collection(db, 'little_space_rooms', roomCode, 'photos'), photoObj);
+        } catch (err) {
+          console.error('Photo upload error:', err);
+          showToast('Photo sync error — check Firestore rules');
+          return;
+        }
+      } else {
+        roomPhotos.unshift({ id: 'ph_' + Date.now(), ...photoObj });
+        renderPhotos();
+      }
+      e.target.reset();
+      document.getElementById('add-photo-form').classList.add('hidden');
+      showToast('Polaroid Saved & Synced! 📸');
+    });
+
+    document.getElementById('toggle-memsong-form').addEventListener('click', () => document.getElementById('add-memsong-form').classList.toggle('hidden'));
+    document.getElementById('cancel-memsong-btn').addEventListener('click', () => document.getElementById('add-memsong-form').classList.add('hidden'));
+    document.getElementById('add-memsong-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let title = document.getElementById('ms-title').value.trim();
+      const artist = document.getElementById('ms-artist').value.trim();
+      const memory = document.getElementById('ms-memory').value.trim();
+      const link = normalizeUrl(document.getElementById('ms-link').value);
+
+      if (!title && link) {
+        title = (await fetchSpotifyTitle(link)) || 'Memory Track';
+      }
+      if (!title) {
+        showToast('Enter a song title or Spotify link');
+        return;
+      }
+
+      if (!Array.isArray(roomData.memories.songs)) roomData.memories.songs = [];
+      roomData.memories.songs.unshift({
+        id: 'ms_' + Date.now(),
+        title,
+        artist,
+        memory,
+        link,
+      });
+      e.target.reset();
+      document.getElementById('add-memsong-form').classList.add('hidden');
+      saveRoomData('Memory song saved 🎶');
+    });
+
+    function handleYouTubeToggle(btn) {
+      const slot = btn.closest('div').parentElement.querySelector('.yt-embed-slot');
+      if (!slot) return;
+      const isHidden = slot.classList.contains('hidden');
+      if (isHidden) {
+        const ytid = btn.dataset.ytid;
+        slot.innerHTML = `<iframe class="w-full h-44 rounded-xl shadow-sm" src="https://www.youtube.com/embed/${encodeURIComponent(ytid)}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        slot.classList.remove('hidden');
+        btn.textContent = '✕ Hide Player';
+      } else {
+        slot.innerHTML = '';
+        slot.classList.add('hidden');
+        btn.textContent = '▶ Play Here';
+      }
+    }
+
+    document.getElementById('tab-memories').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      if (btn.dataset.action === 'toggle-yt-embed') {
+        handleYouTubeToggle(btn);
+      } else if (btn.dataset.action === 'delete-chime') {
+        roomData.memories.chimes = (roomData.memories.chimes || []).filter((c) => c.id !== btn.dataset.id);
+        saveRoomData();
+      } else if (btn.dataset.action === 'delete-memsong') {
+        roomData.memories.songs = (roomData.memories.songs || []).filter((s) => s.id !== btn.dataset.id);
+        saveRoomData();
+      } else if (btn.dataset.action === 'delete-photo') {
+        e.stopPropagation();
+        const pid = btn.dataset.id;
+        if (db && isUnlocked) {
+          await deleteDoc(doc(db, 'little_space_rooms', roomCode, 'photos', pid)).catch(console.error);
+        } else {
+          roomPhotos = roomPhotos.filter((p) => p.id !== pid);
+          renderPhotos();
+        }
+        showToast('Photo removed');
+      } else if (btn.dataset.action === 'open-lightbox') {
+        const photo = roomPhotos.find((p) => p.id === btn.dataset.id);
+        if (!photo) return;
+        document.getElementById('lightbox-img').src = photo.src;
+        document.getElementById('lightbox-caption').textContent = photo.caption;
+        document.getElementById('lightbox-modal').classList.remove('hidden');
+      }
+    });
+    document.getElementById('close-lightbox').addEventListener('click', () => document.getElementById('lightbox-modal').classList.add('hidden'));
+
+    // Tab 4: Music & Us
+    document.getElementById('tab-music-us').addEventListener('submit', async (e) => {
+      const form = e.target.closest('[data-action]');
+      if (!form) return;
+      e.preventDefault();
+      const p = form.dataset.partner;
+      if (form.dataset.action === 'add-today-song') {
+        let title = form.querySelector('[name="title"]').value.trim();
+        const artist = form.querySelector('[name="artist"]').value.trim();
+        const link = normalizeUrl(form.querySelector('[name="link"]').value);
+
+        if (!title && !link) {
+          showToast('Enter a track name or paste a Spotify/YouTube link');
+          return;
+        }
+        if (!title && link) {
+          title = (await fetchSpotifyTitle(link)) || 'Shared Track';
+        }
+
+        const day = ensureDayData(selectedDate);
+        if (!Array.isArray(day.todaysMusic[p])) day.todaysMusic[p] = [];
+        day.todaysMusic[p].unshift({
+          id: 'tm_' + Date.now(),
+          title,
+          artist,
+          link,
+        });
+        form.reset();
+        if (document.activeElement) document.activeElement.blur();
+        saveRoomData('Track posted 🎧');
+      } else if (form.dataset.action === 'add-like') {
+        const input = form.querySelector('input');
+        const val = input.value.trim();
+        if (!val) return;
+        if (!Array.isArray(roomData.musicUs.whatILike[p])) roomData.musicUs.whatILike[p] = [];
+        roomData.musicUs.whatILike[p].push(val);
+        input.value = '';
+        if (document.activeElement === input) input.blur();
+        saveRoomData();
+      }
+    });
+
+    document.getElementById('tab-music-us').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      if (btn.dataset.action === 'toggle-yt-embed') {
+        handleYouTubeToggle(btn);
+        return;
+      }
+      const p = btn.dataset.partner;
+      if (btn.dataset.action === 'delete-today-song') {
+        const day = ensureDayData(selectedDate);
+        day.todaysMusic[p] = (day.todaysMusic[p] || []).filter((s) => s.id !== btn.dataset.id);
+        saveRoomData();
+      } else if (btn.dataset.action === 'delete-like') {
+        if (Array.isArray(roomData.musicUs.whatILike[p])) {
+          roomData.musicUs.whatILike[p].splice(Number(btn.dataset.index), 1);
+          saveRoomData();
+        }
+      }
+    });
+
+    document.getElementById('edit-about-us-btn').addEventListener('click', () => {
+      document.getElementById('about-story').value = roomData.musicUs.aboutUs.story;
+      document.getElementById('about-jokes').value = roomData.musicUs.aboutUs.jokes;
+      document.getElementById('about-promises').value = roomData.musicUs.aboutUs.promises;
+      document.getElementById('about-us-modal').classList.remove('hidden');
+    });
+    document.getElementById('close-about-modal').addEventListener('click', () => document.getElementById('about-us-modal').classList.add('hidden'));
+    document.getElementById('cancel-about-modal').addEventListener('click', () => document.getElementById('about-us-modal').classList.add('hidden'));
+    document.getElementById('about-us-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      roomData.musicUs.aboutUs = {
+        story: document.getElementById('about-story').value.trim(),
+        jokes: document.getElementById('about-jokes').value.trim(),
+        promises: document.getElementById('about-promises').value.trim(),
+      };
+      document.getElementById('about-us-modal').classList.add('hidden');
+      saveRoomData('About Us Saved & Synced! 💌');
+    });
+
+    // =========================================================================
+    // 10. HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2300);
+    }
+
+    function normalizeUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      if (/^(javascript|data):/i.test(val)) return '';
+      if (/^https?:\/\//i.test(val)) return val;
+      return 'https://' + val;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    // Boot
+    if (savedRoomCode) {
+      document.getElementById('gate-room-code').value = savedRoomCode;
+    }
+    updateGatePartnerButtons();
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
